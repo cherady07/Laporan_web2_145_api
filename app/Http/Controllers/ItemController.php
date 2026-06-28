@@ -20,7 +20,7 @@ class ItemController extends BaseController{
         return $this->success($this->svc->all(), 'Berhasil menarik semua data Item');
     }
 
-    public function store(StoreItemRequest $req): JsonResponse{
+   public function store(StoreItemRequest $req): JsonResponse{
         $item = $this->svc->create($req->validated());
         return $this->success($item, 'Item berhasil dibuat', 201);
     }
@@ -34,9 +34,10 @@ class ItemController extends BaseController{
         }
     }
     public function update(UpdateItemRequest $req, $id): JsonResponse{
-        $item = $this->svc->update($id, $req->validated());
-        return $this->success($item, 'Item berhasil diperbarui');
-    }
+    // Pastikan array (hasil validasi) dikirim sebagai argumen pertama
+    $item = $this->svc->update($req->validated(), $id); 
+    return $this->success($item, 'Item berhasil diperbarui');
+}
 
     public function destroy($id): JsonResponse{
         $this->svc->delete($id);

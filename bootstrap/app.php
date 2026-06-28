@@ -13,10 +13,13 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
-
         $middleware->alias([
             'role' => \App\Http\Middleware\RoleMiddleware::class,
         ]);
+
+        // Mendaftarkan throttle untuk API (60 request per menit)
+        $middleware->throttleApi('60,1'); 
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        //
     })->create();
