@@ -1,26 +1,29 @@
 <?php
-
 namespace App\Services;
 
-use App\Models\Item;
-use Illuminate\Database\Eloquent\Collection;
+use App\Models\Item; // Pastikan import model Item
+use Illuminate\Support\Facades\Log;
 
-class ItemService{
-    public function all(): Collection{
-        return Item::with('category')->get();
+class ItemService {
+    // Tambahkan method ini
+    public function all() {
+        return Item::all();
     }
-    public function find(int $id): Item{
-        return Item::with('category')->findOrFail($id);
-    }
-    public function create(array $data): Item{
+
+    public function create(array $data) {
+        Log::info('Creating new item: ' . $data['name']);
         return Item::create($data);
     }
-    public function update(int $id, array $data): Item{
+
+    public function update(array $data, $id) {
+        Log::info('Updating item ID: ' . $id);
         $item = Item::findOrFail($id);
         $item->update($data);
         return $item;
     }
-    public function delete(int $id): void{
-        Item::destroy($id);
+
+    public function delete($id) {
+        Log::info('Deleting item ID: ' . $id);
+        return Item::destroy($id);
     }
 }
